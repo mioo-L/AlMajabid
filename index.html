@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f27">
+  <title>المجابيد — لعبة الورق</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">م</div><div><div class="brand-title">المَجابيد</div><div class="brand-sub">لعبة الورق الشعبية</div></div></div>
+    <div class="top-actions">
+      <button class="ghost-btn" id="rulesBtn">قواعد اللعب</button>
+      <button class="gold-btn" id="newGameBtn">جولة جديدة <span>↻</span></button>
+    </div>
+  </header>
+
+  <main class="game-shell">
+    <section class="game-heading">
+      <div><div class="eyebrow">طاولة المجابيد</div><h1>اجمع الأكلات… واحمِ كومتك</h1></div>
+      <div class="round-chip"><span class="live-dot"></span><span id="roundStatus">الجولة الأولى</span></div>
+    </section>
+
+    <section class="score-strip">
+      <div class="team-score active-team" id="teamYou"><div class="team-label"><span class="team-dot you-dot"></span> فريقك</div><strong id="youScore">0</strong><small>أنت + شريكك</small></div>
+      <div class="score-center"><span>النقاط</span><b>VS</b><span>حتى نهاية الجولة</span></div>
+      <div class="team-score" id="teamOpp"><div class="team-label"><span class="team-dot opp-dot"></span> الخصم</div><strong id="oppScore">0</strong><small>الخصمان</small></div>
+    </section>
+
+    <section class="table" aria-label="طاولة اللعب">
+      <div class="table-grain"></div>
+      <div class="seat seat-top" id="seat2">
+        <div class="player-meta"><span class="avatar partner">ش</span><div><b>شريكك</b><small id="count2">9 أوراق</small></div><i class="turn-indicator" id="turn2"></i></div>
+        <div class="back-hand" id="back2"></div>
+        <div class="pile-mini"><span>كومة الشريك</span><b id="pile2">0</b><div class="pile-top" id="pileTop2">—</div></div>
+      </div>
+      <div class="seat seat-left" id="seat1">
+        <div class="player-meta"><span class="avatar enemy">١</span><div><b>الخصم 1</b><small id="count1">9 أوراق</small></div><i class="turn-indicator" id="turn1"></i></div>
+        <div class="back-hand vertical" id="back1"></div>
+        <div class="pile-mini"><span>الكومة</span><b id="pile1">0</b><div class="pile-top" id="pileTop1">—</div></div>
+      </div>
+      <div class="seat seat-right" id="seat3">
+        <div class="player-meta"><span class="avatar enemy">٢</span><div><b>الخصم 2</b><small id="count3">9 أوراق</small></div><i class="turn-indicator" id="turn3"></i></div>
+        <div class="back-hand vertical" id="back3"></div>
+        <div class="pile-mini"><span>الكومة</span><b id="pile3">0</b><div class="pile-top" id="pileTop3">—</div></div>
+      </div>
+      <div class="center-play">
+        <div class="center-caption"><span class="spark">✦</span> الميدان <span class="field-count" id="fieldCount">4 أوراق</span></div>
+        <div class="field-cards" id="fieldCards"></div>
+        <div class="deck-area"><div class="deck-stack" id="deckStack"><span>م</span></div><div><b>رزمة السحب</b><small id="deckCount">104 ورقة</small></div></div>
+      </div>
+      <div class="seat seat-bottom" id="seat0">
+        <div class="player-meta"><span class="avatar you">أ</span><div><b>أنت</b><small id="count0">9 أوراق</small></div><i class="turn-indicator" id="turn0"></i></div>
+        <div class="pile-mini my-pile"><span>كومتك</span><b id="pile0">0</b><div class="pile-top" id="pileTop0">—</div></div>
+      </div>
+    </section>
+
+    <section class="hand-panel">
+      <div class="hand-header"><div><div class="eyebrow">أوراقك</div><h2>اختر ورقة للعب</h2></div><div class="hand-hint" id="handHint">اضغط على ورقة لعرض حركاتها المتاحة</div></div>
+      <div class="player-hand" id="playerHand"></div>
+      <div class="action-bar">
+        <div class="turn-message"><span class="message-icon">✦</span><span id="message">دورك. اختر ورقة من يدك.</span></div>
+        <button class="stop-btn" id="stopBtn" disabled><span class="stop-symbol">!</span><span>وقّف!<small id="stopTimer">خطف الأكلة</small></span></button>
+      </div>
+    </section>
+    <footer class="footer-note">نسخة تجريبية قابلة للتطوير · اللعب ضد 3 لاعبين آليين · لا يوجد لعب جماعي عبر الإنترنت حالياً</footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="actionModal">
+    <div class="modal action-dialog">
+      <button class="modal-x" id="closeAction">×</button>
+      <div class="modal-kicker">اختر حركتك</div><h2 id="actionTitle">ماذا تريد أن تفعل؟</h2>
+      <p id="actionDesc">اختر طريقة استخدام الورقة.</p>
+      <div class="choice-list" id="choiceList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="rulesModal">
+    <div class="modal rules-dialog">
+      <button class="modal-x" id="closeRules">×</button>
+      <div class="modal-kicker">دليل سريع</div><h2>قواعد هذه النسخة</h2>
+      <ul>
+        <li>أربعة لاعبين: أنت وشريكك ضد خصمين آليين.</li>
+        <li>تطابق رتبة الورقة يأكل كل أوراق الرتبة نفسها في الميدان.</li>
+        <li>يمكنك سرقة كومة الخصم إذا طابقت رتبة الورقة الظاهرة أعلى كومته.</li>
+        <li>الجوكر يأكل ورقة تختارها من الميدان، أو يخطف كومة خصم.</li>
+        <li>عندما يأكل خصم، اضغط «وقّف!» خلال المهلة إذا كان لديك نفس الرتبة أو جوكر.</li>
+        <li>10 وJ وQ وK وA = 10 نقاط، والجوكر = 50، وبقية الأرقام = صفر.</li>
+      </ul>
+      <p class="rules-caveat">تنبيه: للمجابيد قواعد محلية متعددة. هذه نسخة لعب أولية تعتمد القواعد المذكورة في وصف المشروع، وقد تحتاج بعض التفاصيل إلى ضبط وفق نسختكم.</p>
+      <button class="gold-btn full-btn" id="gotItBtn">فهمت</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="endModal">
+    <div class="modal end-dialog">
+      <div class="winner-seal">✦</div><div class="modal-kicker">نهاية الجولة</div><h2 id="winnerTitle">انتهت الجولة</h2>
+      <div class="final-scores"><div><small>فريقك</small><b id="finalYou">0</b></div><div><small>الخصم</small><b id="finalOpp">0</b></div></div>
+      <button class="gold-btn full-btn" id="playAgainBtn">العب جولة جديدة</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="game.js"></script>
+</body>
+</html>
